@@ -1,0 +1,29 @@
+# ─── Model server ─────────────────────────────────────────────
+# Base URL of the local llama.cpp OpenAI-compatible endpoint
+OMNI_BASE_URL=http://localhost:9931/v1
+
+# Exact model ID as reported by /v1/models (must match verbatim)
+OMNI_MODEL=ggml-org/LFM3-Omni-2B-GGUF:Q4_K_M
+
+# Request timeout in seconds (first call may be slow while model warms up)
+OMNI_TIMEOUT=300
+
+# ─── Generation parameters ────────────────────────────────────
+# Low temperature = more deterministic, better for structured extraction
+OMNI_TEMPERATURE=0.1
+
+# Max tokens per page response (context is ~80K, this caps the reply)
+OMNI_MAX_TOKENS=4096
+
+# ─── PDF rendering ────────────────────────────────────────────
+# DPI for rendering PDF pages to PNG before sending to the model
+# 150 = good balance of clarity vs token cost; 200 = sharper, more tokens
+PDF_DPI=150
+
+# ─── Paths ────────────────────────────────────────────────────
+INPUT_DIR=data/input
+OUTPUT_DIR=data/output
+
+# ─── Prompt ───────────────────────────────────────────────────
+# Instruction sent to the model alongside each page image
+OMNI_PROMPT=Convert this PDF page to clean GitHub-flavored Markdown. Preserve headings, lists, tables, code blocks, and math. Output only the Markdown, no commentary.
